@@ -1,318 +1,325 @@
 package com.example.storeapp
 
+import android.content.Context
+import android.content.SharedPreferences
+import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
-import com.example.storeapp.databinding.FragmentProfileBinding
+import java.io.File
+import java.io.FileOutputStream
 
 class ProfileFragment : Fragment() {
 
-    private var _binding: FragmentProfileBinding? = null
-    private val binding get() = _binding!!
+    private lateinit var txtNamaToko: TextView
+    private lateinit var txtModeTema: TextView
+    private lateinit var txtUkuranTeks: TextView
+    private lateinit var txtBahasa: TextView
 
-    private val prefs by lazy {
-        requireContext().getSharedPreferences(
-            "profile_settings",
-            android.content.Context.MODE_PRIVATE
-        )
+    private fun getPrefs(): SharedPreferences? {
+        val ctx = context ?: return null
+        return ctx.getSharedPreferences("profile_settings", Context.MODE_PRIVATE)
     }
+
+    // Pemilih gambar dari galeri
+    private val pilihLogoLauncher =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+            if (uri != null) {
+                simpanLogoToko(uri)
+            }
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentProfileBinding.inflate(
-            inflater, container, false
-        )
-
-        return binding.root
+        return inflater.inflate(R.layout.fragment_profile, container, false)
     }
 
-    override fun onViewCreated(
-        view: View,
-        savedInstanceState: Bundle?
-    ) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        loadProfile()
-        setupAccountMenu()
-        setupStoreMenu()
-        setupAppearanceMenu()
-        setupSecurityMenu()
-    }
+        try {
+            // Bind Views secara langsung dan aman
+            txtNamaToko = view.findViewById(R.id.txtNamaToko)
+            txtModeTema = view.findViewById(R.id.txtModeTema)
+            txtUkuranTeks = view.findViewById(R.id.txtUkuranTeks)
+            txtBahasa = view.findViewById(R.id.txtBahasa)
 
-    // MEMUAT DATA PROFIL
-    private fun loadProfile() {
-
-        val nama = prefs.getString("nama", "Nama Pengguna") ?: ""
-        val email = prefs.getString("email", "email@example.com") ?: ""
-        val telepon = prefs.getString("telepon", "08xxxxxxxxxx") ?: ""
-        val namaToko = prefs.getString("nama_toko", "Toko Saya") ?: ""
-        val alamat = prefs.getString("alamat_toko", "Belum diatur") ?: ""
-
-        binding.txtNamaProfil.text = nama
-        binding.txtNamaLengkap.text = nama
-        binding.txtEmail.text = email
-        binding.txtTelepon.text = telepon
-        binding.txtNamaToko.text = namaToko
-        binding.txtAlamatToko.text = alamat
-
-        binding.txtModeTema.text =
-            prefs.getString("tema", "Terang")
-
-        binding.txtUkuranTeks.text =
-            prefs.getString("ukuran_teks", "Normal")
-
-        binding.txtBahasa.text =
-            prefs.getString("bahasa", "Indonesia")
-    }
-
-    // INFORMASI AKUN
-    private fun setupAccountMenu() {
-
-        binding.btnNamaLengkap.setOnClickListener {
-            showEditDialog(
-                "Ubah Nama Lengkap",
-                "nama",
-                binding.txtNamaLengkap.text.toString(),
-                "Nama Lengkap"
-            ) {
-                binding.txtNamaLengkap.text = it
-                binding.txtNamaProfil.text = it
-            }
-        }
-
-        binding.btnEmail.setOnClickListener {
-            showEditDialog(
-                "Ubah Email",
-                "email",
-                binding.txtEmail.text.toString(),
-                "Email"
-            ) {
-                binding.txtEmail.text = it
-            }
-        }
-
-        binding.btnTelepon.setOnClickListener {
-            showEditDialog(
-                "Ubah Nomor Telepon",
-                "telepon",
-                binding.txtTelepon.text.toString(),
-                "Nomor Telepon",
-                InputType.TYPE_CLASS_PHONE
-            ) {
-                binding.txtTelepon.text = it
-            }
+            loadSettings()
+            setupStoreMenu(view)
+            setupAppearanceMenu(view)
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 
+    // ==========================================
+    // MEMUAT PENGATURAN
+    // ==========================================
+
+    private fun loadSettings() {
+        val sp = getPrefs() ?: return
+
+        val namaToko = sp.getString("nama_toko", "Kasir Toko") ?: "Kasir Toko"
+        val tema = sp.getString("tema", "Terang") ?: "Terang"
+        val ukuranTeks = sp.getString("ukuran_teks", "Sedang") ?: "Sedang"
+        val bahasa = sp.getString("bahasa", "Indonesia") ?: "Indonesia"
+
+        if (::txtNamaToko.isInitialized) txtNamaToko.text = namaToko
+        if (::txtModeTema.isInitialized) txtModeTema.text = tema
+        if (::txtUkuranTeks.isInitialized) txtUkuranTeks.text = ukuranTeks
+        if (::txtBahasa.isInitialized) txtBahasa.text = bahasa
+    }
+
+    // ==========================================
     // PENGATURAN TOKO
-    private fun setupStoreMenu() {
+    // ==========================================
 
-        binding.btnNamaToko.setOnClickListener {
+    private fun setupStoreMenu(rootView: View) {
+        val btnNamaToko = rootView.findViewById<View>(R.id.btnNamaToko)
+        val btnLogoToko = rootView.findViewById<View>(R.id.btnLogoToko)
+
+        btnNamaToko?.setOnClickListener {
+            val sp = getPrefs()
+            val currentNama = sp?.getString("nama_toko", "Kasir Toko") ?: "Kasir Toko"
             showEditDialog(
-                "Ubah Nama Toko",
-                "nama_toko",
-                binding.txtNamaToko.text.toString(),
-                "Nama Toko"
-            ) {
-                binding.txtNamaToko.text = it
-            }
+                judul = "Nama Toko",
+                nilaiAwal = currentNama,
+                key = "nama_toko"
+            )
         }
 
-        binding.btnAlamatToko.setOnClickListener {
-            showEditDialog(
-                "Ubah Alamat Toko",
-                "alamat_toko",
-                binding.txtAlamatToko.text.toString(),
-                "Alamat Toko"
-            ) {
-                binding.txtAlamatToko.text = it
-            }
-        }
-
-        binding.btnLogoToko.setOnClickListener {
-            Toast.makeText(
-                requireContext(),
-                "Fitur pemilihan logo toko akan segera dibuat",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-    }
-
-    // PENGATURAN TAMPILAN
-    private fun setupAppearanceMenu() {
-
-        binding.btnModeTema.setOnClickListener {
-            showChoiceDialog(
-                "Mode Tampilan",
-                arrayOf("Terang", "Gelap")
-            ) {
-                prefs.edit().putString("tema", it).apply()
-                binding.txtModeTema.text = it
-            }
-        }
-
-        binding.btnUkuranTeks.setOnClickListener {
-            showChoiceDialog(
-                "Ukuran Teks",
-                arrayOf("Kecil", "Normal", "Besar")
-            ) {
-                prefs.edit().putString("ukuran_teks", it).apply()
-                binding.txtUkuranTeks.text = it
-            }
-        }
-
-        binding.btnBahasa.setOnClickListener {
-            showChoiceDialog(
-                "Bahasa Aplikasi",
-                arrayOf("Indonesia", "English")
-            ) {
-                prefs.edit().putString("bahasa", it).apply()
-                binding.txtBahasa.text = it
+        btnLogoToko?.setOnClickListener {
+            try {
+                pilihLogoLauncher.launch("image/*")
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
     }
 
-    // KEAMANAN AKUN
-    private fun setupSecurityMenu() {
+    // ==========================================
+    // MEMILIH DAN MENYIMPAN LOGO TOKO
+    // ==========================================
 
-        binding.btnUbahPassword.setOnClickListener {
-            showPasswordDialog()
-        }
+    private fun simpanLogoToko(uri: Uri) {
+        val safeContext = context ?: return
 
-        binding.btnLogout.setOnClickListener {
-            showLogoutDialog()
-        }
-    }
+        try {
+            val fileSementara = File(safeContext.filesDir, "logo_toko.tmp")
+            val fileLogo = File(safeContext.filesDir, "logo_toko.img")
 
-    // DIALOG EDIT DATA
-    private fun showEditDialog(
-        title: String,
-        key: String,
-        currentValue: String,
-        hint: String,
-        inputType: Int = InputType.TYPE_CLASS_TEXT,
-        onSaved: (String) -> Unit
-    ) {
+            val inputStream = safeContext.contentResolver.openInputStream(uri)
+                ?: throw Exception("Gambar tidak dapat dibuka")
 
-        val input = EditText(requireContext()).apply {
-            this.hint = hint
-            setText(currentValue)
-            this.inputType = inputType
-            setSingleLine(inputType != InputType.TYPE_CLASS_TEXT or
-                    InputType.TYPE_TEXT_FLAG_MULTI_LINE)
-            setPadding(40, 30, 40, 30)
-        }
-
-        android.app.AlertDialog.Builder(requireContext())
-            .setTitle(title)
-            .setView(input)
-            .setNegativeButton("Batal", null)
-            .setPositiveButton("Simpan") { _, _ ->
-
-                val value = input.text.toString().trim()
-
-                if (value.isNotEmpty()) {
-                    prefs.edit().putString(key, value).apply()
-                    onSaved(value)
-
-                    Toast.makeText(
-                        requireContext(),
-                        "Data berhasil disimpan",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                } else {
-                    Toast.makeText(
-                        requireContext(),
-                        "Data tidak boleh kosong",
-                        Toast.LENGTH_SHORT
-                    ).show()
+            inputStream.use { input ->
+                FileOutputStream(fileSementara).use { output ->
+                    input.copyTo(output)
                 }
             }
-            .show()
-    }
 
-    // DIALOG PILIHAN
-    private fun showChoiceDialog(
-        title: String,
-        options: Array<String>,
-        onSelected: (String) -> Unit
-    ) {
-
-        android.app.AlertDialog.Builder(requireContext())
-            .setTitle(title)
-            .setItems(options) { _, which ->
-                onSelected(options[which])
+            if (fileLogo.exists()) {
+                fileLogo.delete()
             }
-            .setNegativeButton("Batal", null)
-            .show()
-    }
 
-    // DIALOG UBAH PASSWORD
-    private fun showPasswordDialog() {
-
-        val input = EditText(requireContext()).apply {
-            hint = "Masukkan password baru"
-            inputType =
-                InputType.TYPE_CLASS_TEXT or
-                        InputType.TYPE_TEXT_VARIATION_PASSWORD
-            setPadding(40, 30, 40, 30)
-        }
-
-        android.app.AlertDialog.Builder(requireContext())
-            .setTitle("Ubah Password")
-            .setMessage("Masukkan password baru Anda.")
-            .setView(input)
-            .setNegativeButton("Batal", null)
-            .setPositiveButton("Simpan") { _, _ ->
-
-                val password = input.text.toString()
-
-                if (password.length >= 6) {
-                    Toast.makeText(
-                        requireContext(),
-                        "Hubungkan fitur ini dengan sistem autentikasi untuk menyimpan password.",
-                        Toast.LENGTH_LONG
-                    ).show()
-                } else {
-                    Toast.makeText(
-                        requireContext(),
-                        "Password minimal 6 karakter",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+            if (!fileSementara.renameTo(fileLogo)) {
+                fileSementara.delete()
+                throw Exception("Gagal menyimpan file logo")
             }
-            .show()
-    }
 
-    // DIALOG LOGOUT
-    private fun showLogoutDialog() {
+            getPrefs()?.edit()
+                ?.putString("logo_toko_path", fileLogo.absolutePath)
+                ?.apply()
 
-        android.app.AlertDialog.Builder(requireContext())
-            .setTitle("Keluar Akun")
-            .setMessage("Apakah Anda yakin ingin keluar dari akun?")
-            .setNegativeButton("Batal", null)
-            .setPositiveButton("Logout") { _, _ ->
-
+            if (isAdded && context != null) {
                 Toast.makeText(
-                    requireContext(),
-                    "Hubungkan logout dengan sistem autentikasi aplikasi.",
+                    safeContext,
+                    "Logo toko berhasil disimpan",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+
+        } catch (e: Exception) {
+            if (isAdded && context != null) {
+                Toast.makeText(
+                    safeContext,
+                    "Gagal menyimpan logo: ${e.message}",
                     Toast.LENGTH_LONG
                 ).show()
+            }
+        }
+    }
 
+    // ==========================================
+    // PENGATURAN TAMPILAN
+    // ==========================================
+
+    private fun setupAppearanceMenu(rootView: View) {
+        val btnModeTema = rootView.findViewById<View>(R.id.btnModeTema)
+        val btnUkuranTeks = rootView.findViewById<View>(R.id.btnUkuranTeks)
+        val btnBahasa = rootView.findViewById<View>(R.id.btnBahasa)
+
+        btnModeTema?.setOnClickListener {
+            val pilihanTema = arrayOf("Terang", "Gelap")
+
+            showChoiceDialog(
+                judul = "Pilih Mode Tampilan",
+                pilihan = pilihanTema,
+                key = "tema"
+            ) { pilihan ->
+
+                if (::txtModeTema.isInitialized) {
+                    txtModeTema.text = pilihan
+                }
+
+                val targetMode = if (pilihan == "Gelap") {
+                    AppCompatDelegate.MODE_NIGHT_YES
+                } else {
+                    AppCompatDelegate.MODE_NIGHT_NO
+                }
+
+                if (AppCompatDelegate.getDefaultNightMode() != targetMode) {
+                    AppCompatDelegate.setDefaultNightMode(targetMode)
+                }
+            }
+        }
+
+        btnUkuranTeks?.setOnClickListener {
+            val pilihanUkuran = arrayOf("Kecil", "Sedang", "Besar")
+
+            showChoiceDialog(
+                judul = "Pilih Ukuran Teks",
+                pilihan = pilihanUkuran,
+                key = "ukuran_teks"
+            ) { pilihan ->
+                if (::txtUkuranTeks.isInitialized) {
+                    txtUkuranTeks.text = pilihan
+                }
+            }
+        }
+
+        btnBahasa?.setOnClickListener {
+            val pilihanBahasa = arrayOf("Indonesia", "English")
+
+            showChoiceDialog(
+                judul = "Pilih Bahasa",
+                pilihan = pilihanBahasa,
+                key = "bahasa"
+            ) { pilihan ->
+                if (::txtBahasa.isInitialized) {
+                    txtBahasa.text = pilihan
+                }
+            }
+        }
+    }
+
+    // ==========================================
+    // DIALOG EDIT TEKS
+    // ==========================================
+
+    private fun showEditDialog(
+        judul: String,
+        nilaiAwal: String,
+        key: String
+    ) {
+        val safeContext = context ?: return
+
+        val editText = EditText(safeContext).apply {
+            setText(nilaiAwal)
+            setSelection(text.length)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+            setPadding(48, 24, 48, 24)
+        }
+
+        AlertDialog.Builder(safeContext)
+            .setTitle("Ubah $judul")
+            .setView(editText)
+            .setNegativeButton("Batal", null)
+            .setPositiveButton("Simpan") { _, _ ->
+
+                val nilaiBaru = editText.text.toString().trim()
+
+                if (nilaiBaru.isNotEmpty()) {
+
+                    getPrefs()?.edit()
+                        ?.putString(key, nilaiBaru)
+                        ?.apply()
+
+                    if (key == "nama_toko" && ::txtNamaToko.isInitialized) {
+                        txtNamaToko.text = nilaiBaru
+                    }
+
+                    if (isAdded && context != null) {
+                        Toast.makeText(
+                            safeContext,
+                            "$judul berhasil diperbarui",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+
+                } else {
+
+                    if (isAdded && context != null) {
+                        Toast.makeText(
+                            safeContext,
+                            "$judul tidak boleh kosong",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
             }
             .show()
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+    // ==========================================
+    // DIALOG PILIHAN
+    // ==========================================
+
+    private fun showChoiceDialog(
+        judul: String,
+        pilihan: Array<String>,
+        key: String,
+        onSelected: (String) -> Unit
+    ) {
+        val safeContext = context ?: return
+
+        val pilihanSekarang = getPrefs()?.getString(
+            key,
+            pilihan[0]
+        ) ?: pilihan[0]
+
+        val indexTerpilih = pilihan.indexOf(pilihanSekarang)
+            .let { if (it >= 0) it else 0 }
+
+        AlertDialog.Builder(safeContext)
+            .setTitle(judul)
+            .setSingleChoiceItems(
+                pilihan,
+                indexTerpilih
+            ) { dialog, which ->
+
+                val nilaiPilihan = pilihan[which]
+
+                getPrefs()?.edit()
+                    ?.putString(key, nilaiPilihan)
+                    ?.apply()
+
+                onSelected(nilaiPilihan)
+
+                dialog.dismiss()
+            }
+            .setNegativeButton("Batal", null)
+            .show()
     }
 }

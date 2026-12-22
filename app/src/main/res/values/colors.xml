@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Legacy & Theme Primary -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -7,18 +8,46 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="lavender">#8692f7</color>
-    <color name="Azure">#0080FF</color>
-    <color name="dashboard_blue">#1769E8</color>
-    <color name="dashboard_blue_dark">#0755C9</color>
-    <color name="dashboard_light_blue">#E5EEFF</color>
-    <color name="dashboard_text">#102D55</color>
+    <color name="lavender">#8692F7</color>
+    <color name="Azure">#1652F0</color>
+
+    <!-- Modern Design Tokens -->
+    <color name="primary_blue">#1652F0</color>
+    <color name="primary_blue_dark">#0E3BB0</color>
+    <color name="primary_blue_light">#EEF4FF</color>
+    <color name="primary_blue_surface">#E2ECFF</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Status & Alerts -->
+    <color name="color_success">#10B981</color>
+    <color name="color_success_light">#ECFDF5</color>
+    <color name="color_warning">#F59E0B</color>
+    <color name="color_warning_light">#FFFBEB</color>
+    <color name="color_warning_border">#FDE68A</color>
+    <color name="color_danger">#EF4444</color>
+    <color name="color_danger_light">#FEF2F2</color>
+
+    <!-- Background & Surface -->
+    <color name="bg_page">#F8FAFC</color>
+    <color name="card_surface">#FFFFFF</color>
+    <color name="card_border">#E2E8F0</color>
+
+    <!-- Aliases for backwards compatibility -->
+    <color name="dashboard_blue">#1652F0</color>
+    <color name="dashboard_blue_dark">#0E3BB0</color>
+    <color name="dashboard_light_blue">#EEF4FF</color>
+    <color name="dashboard_text">#0F172A</color>
     <color name="dashboard_gray">#64748B</color>
-    <color name="dashboard_border">#DCE7FA</color>
-    <color name="dashboard_green">#16A34A</color>
-    <color name="dashboard_light_green">#E4F7EA</color>
-    <color name="dashboard_orange">#FF6B00</color>
-    <color name="dashboard_light_orange">#FFF0E2</color>
+    <color name="dashboard_border">#E2E8F0</color>
+    <color name="dashboard_green">#10B981</color>
+    <color name="dashboard_light_green">#ECFDF5</color>
+    <color name="dashboard_orange">#F59E0B</color>
+    <color name="dashboard_light_orange">#FFFBEB</color>
     <color name="dashboard_red">#EF4444</color>
     <color name="dashboard_white">#FFFFFF</color>
 </resources>

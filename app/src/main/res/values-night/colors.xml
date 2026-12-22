@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Legacy & Theme Primary in Dark Mode -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="Azure">#2583FF</color>
+
+    <!-- Modern Design Tokens (Dark Navy Theme) -->
+    <color name="primary_blue">#2583FF</color>
+    <color name="primary_blue_dark">#1A6AD8</color>
+    <color name="primary_blue_light">#192B47</color>
+    <color name="primary_blue_surface">#1C3357</color>
+
+    <!-- Text Colors in Dark Mode -->
+    <color name="text_primary">#F5F7FF</color>
+    <color name="text_secondary">#9AAAC2</color>
+    <color name="text_muted">#6B7C96</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Status & Alerts in Dark Mode -->
+    <color name="color_success">#34D399</color>
+    <color name="color_success_light">#0B281E</color>
+    <color name="color_warning">#F59E0B</color>
+    <color name="color_warning_light">#261C08</color>
+    <color name="color_warning_border">#6B4709</color>
+    <color name="color_danger">#F87171</color>
+    <color name="color_danger_light">#2D1515</color>
+
+    <!-- Background & Surface in Dark Mode -->
+    <color name="bg_page">#080F1D</color>
+    <color name="card_surface">#142239</color>
+    <color name="card_border">#233857</color>
+
+    <!-- Aliases for backwards compatibility -->
+    <color name="dashboard_blue">#2583FF</color>
+    <color name="dashboard_blue_dark">#1A6AD8</color>
+    <color name="dashboard_light_blue">#192B47</color>
+    <color name="dashboard_text">#F5F7FF</color>
+    <color name="dashboard_gray">#9AAAC2</color>
+    <color name="dashboard_border">#233857</color>
+    <color name="dashboard_green">#34D399</color>
+    <color name="dashboard_light_green">#0B281E</color>
+    <color name="dashboard_orange">#F59E0B</color>
+    <color name="dashboard_light_orange">#261C08</color>
+    <color name="dashboard_red">#F87171</color>
+    <color name="dashboard_white">#142239</color>
+</resources>

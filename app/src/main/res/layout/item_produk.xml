@@ -1,120 +1,170 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:background="@drawable/bg_produk_item"
-    android:padding="12dp"
     android:layout_marginBottom="12dp"
-    android:gravity="center_vertical">
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/card_border"
+    app:cardBackgroundColor="@color/card_surface">
 
-    <!-- FOTO PRODUK -->
-    <ImageView
-        android:id="@+id/imgProduk"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:background="@drawable/bg_produk_image"
-        android:padding="10dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/outline_deployed_code_24"
-        app:tint="@color/dashboard_blue"
-        android:contentDescription="Foto produk"/>
-
-    <!-- INFORMASI PRODUK -->
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="8dp"
-        android:orientation="vertical">
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/txtNamaProduk"
-            android:layout_width="match_parent"
+        <!-- THUMBNAIL FOTO PRODUK -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/card_border"
+            app:cardBackgroundColor="@color/primary_blue_light">
+
+            <ImageView
+                android:id="@+id/imgProduk"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:src="@drawable/outline_package_2_24"
+                android:contentDescription="Foto produk"/>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- INFORMASI PRODUK -->
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Nama Produk"
-            android:textColor="@color/dashboard_text"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:maxLines="2"
-            android:ellipsize="end"/>
+            android:layout_weight="1"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/txtHargaProduk"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Rp 3.000"
-            android:textColor="@color/dashboard_blue"
-            android:textSize="15sp"
-            android:textStyle="bold"/>
+            <TextView
+                android:id="@+id/txtNamaProduk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nama Produk"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:maxLines="2"
+                android:ellipsize="end"/>
 
+            <TextView
+                android:id="@+id/txtHargaProduk"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Rp 0"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:src="@drawable/outline_package_2_24"
+                    app:tint="@color/text_secondary"
+                    android:contentDescription="Stok"/>
+
+                <TextView
+                    android:id="@+id/txtStokProduk"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="Stok: 0 pcs"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- TOMBOL EDIT DAN HAPUS BERGAYA PILL DENGAN IKON & TEKS -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:src="@drawable/outline_deployed_code_24"
-                app:tint="#64748B"
-                android:contentDescription="Stok"/>
+            <!-- TOMBOL EDIT (PILL LIGHT BLUE) -->
+            <LinearLayout
+                android:id="@+id/btnEditProduk"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_produk_edit"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="4dp">
 
-            <TextView
-                android:id="@+id/txtStokProduk"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:text="Stok: 120 pcs"
-                android:textColor="@color/dashboard_gray"
-                android:textSize="12sp"/>
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/outline_edit_24"
+                    app:tint="@color/primary_blue"
+                    android:contentDescription="Edit"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Edit"
+                    android:textColor="@color/primary_blue"
+                    android:textSize="11sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
+
+            <!-- TOMBOL HAPUS (PILL LIGHT RED) -->
+            <LinearLayout
+                android:id="@+id/btnHapusProduk"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_produk_hapus"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/outline_delete_24"
+                    app:tint="@color/color_danger"
+                    android:contentDescription="Hapus"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Hapus"
+                    android:textColor="@color/color_danger"
+                    android:textSize="11sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
 
         </LinearLayout>
 
     </LinearLayout>
 
-    <!-- TOMBOL EDIT DAN HAPUS -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-
-        <!-- TOMBOL EDIT -->
-        <TextView
-            android:id="@+id/btnEditProduk"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginEnd="8dp"
-            android:background="@drawable/bg_produk_edit"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="✎"
-            android:textColor="#1769E8"
-            android:textSize="18sp"
-            android:textStyle="bold"/>
-
-        <!-- TOMBOL HAPUS -->
-        <TextView
-            android:id="@+id/btnHapusProduk"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/bg_produk_hapus"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="🗑"
-            android:textColor="#EF4444"
-            android:textSize="18sp"
-            android:textStyle="bold"/>
-
-    </LinearLayout>
-
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

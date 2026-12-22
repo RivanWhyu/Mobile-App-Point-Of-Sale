@@ -7,10 +7,10 @@
     android:layout_height="match_parent"
     android:scrollbars="none"
     android:overScrollMode="never"
-    android:background="#F8FAFF"
+    android:background="@color/bg_page"
     android:fillViewport="true"
     android:clipToPadding="false"
-    android:paddingBottom="100dp"
+    android:paddingBottom="16dp"
     tools:context=".ProdukFragment">
 
     <LinearLayout
@@ -18,85 +18,156 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- HEADER BIRU -->
+        <!-- HEADER BIRU UTUH (100dp) -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="185dp"
+            android:layout_height="100dp"
             android:background="@drawable/bg_produk_header"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp"
-            android:paddingTop="30dp"
-            android:paddingBottom="25dp">
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp">
 
-            <TextView
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Produk"
-                android:textColor="#FFFFFF"
-                android:textSize="32sp"
-                android:textStyle="bold"/>
+                android:orientation="vertical">
 
-            <!-- TOMBOL TAMBAH -->
-            <TextView
-                android:id="@+id/btnTambahProduk"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_produk_tambah"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:text="+  Tambah"
-                android:textColor="@color/dashboard_blue"
-                android:textSize="15sp"
-                android:textStyle="bold"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Daftar Produk"
+                    android:textColor="#FFFFFF"
+                    android:textSize="22sp"
+                    android:textStyle="bold"/>
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Katalog &amp; stok barang toko"
+                    android:textColor="#E2ECFF"
+                    android:textSize="12sp"/>
+
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- KONTEN PUTIH MELENGKUNG -->
+        <!-- KONTEN -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layout_marginTop="-28dp"
-            android:background="@drawable/bg_produk_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:orientation="vertical"
-            android:paddingStart="18dp"
-            android:paddingEnd="18dp"
-            android:paddingTop="22dp"
-            android:paddingBottom="30dp">
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <!-- TOMBOL UTAMA -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:orientation="horizontal"
+                android:layout_marginBottom="14dp">
+
+                <!-- TAMBAH PRODUK -->
+                <LinearLayout
+                    android:id="@+id/btnTambahProduk"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:paddingHorizontal="10dp"
+                    android:background="@drawable/bg_produk_action_primary"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/outline_add_circle_24"
+                        app:tint="#FFFFFF"
+                        android:contentDescription="Ikon Tambah Produk"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Tambah Produk"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
+
+                </LinearLayout>
+
+                <!-- MANAJEMEN KATEGORI -->
+                <LinearLayout
+                    android:id="@+id/btnManajemenKategori"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:paddingHorizontal="10dp"
+                    android:background="@drawable/bg_produk_action_secondary"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/outline_category_24"
+                        app:tint="@color/primary_blue"
+                        android:contentDescription="Ikon Manajemen Kategori"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Manajemen Kategori"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
 
             <!-- KOLOM PENCARIAN -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
+                android:layout_height="48dp"
                 android:background="@drawable/bg_produk_search"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="18dp"
-                android:paddingEnd="18dp">
+                android:elevation="1dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp">
 
                 <ImageView
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:src="@drawable/outline_search_24"
                     android:contentDescription="Cari produk"
-                    app:tint="#64748B"/>
+                    app:tint="@color/text_secondary"/>
 
                 <EditText
                     android:id="@+id/edtCariProduk"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginStart="10dp"
                     android:background="@android:color/transparent"
                     android:hint="Cari produk..."
-                    android:textColor="#102D55"
-                    android:textColorHint="#8490A7"
-                    android:textSize="16sp"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_muted"
+                    android:textSize="14sp"
                     android:singleLine="true"
                     android:inputType="text"
                     android:imeOptions="actionSearch"
@@ -104,23 +175,12 @@
 
             </LinearLayout>
 
-            <!-- JUDUL DAFTAR PRODUK -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:layout_marginBottom="12dp"
-                android:text="Daftar Produk"
-                android:textColor="@color/dashboard_text"
-                android:textSize="19sp"
-                android:textStyle="bold"/>
-
             <!-- CONTAINER DAFTAR PRODUK -->
-            <!-- Item produk akan dimasukkan dari Kotlin -->
             <LinearLayout
                 android:id="@+id/containerProduk"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
                 android:orientation="vertical"/>
 
         </LinearLayout>

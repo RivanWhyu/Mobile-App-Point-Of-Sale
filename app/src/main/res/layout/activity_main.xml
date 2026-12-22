@@ -3,9 +3,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainCoordinatorLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/bg_page"
     tools:context=".MainActivity">
 
     <!-- AREA FRAGMENT -->
@@ -14,37 +15,196 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
 
-    <!-- BOTTOM APP BAR -->
-    <com.google.android.material.bottomappbar.BottomAppBar
-        android:id="@+id/bottomAppBar"
+    <!-- CONTAINER BOTTOM NAVIGATION BAR -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardBottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        app:backgroundTint="@color/white"
-        app:fabAlignmentMode="center"
-        app:fabCradleMargin="10dp"
-        app:fabCradleRoundedCornerRadius="50dp">
+        app:cardBackgroundColor="@color/card_surface"
+        app:cardCornerRadius="0dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="@color/card_border"
+        app:cardElevation="10dp">
 
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottomNavigationView"
+        <FrameLayout
+            android:id="@+id/bottomNavContent"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="16dp"
-            android:background="@android:color/transparent"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/bottom_menu"/>
+            android:layout_height="62dp">
 
-    </com.google.android.material.bottomappbar.BottomAppBar>
+            <!-- CUSTOM 5-TAB HORIZONTAL BAR -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
-    <!-- FLOATING ACTION BUTTON -->
+                <!-- TAB 1: BERANDA -->
+                <LinearLayout
+                    android:id="@+id/navTabDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/navIconDashboard"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/baseline_home_24"
+                        app:tint="@color/primary_blue"
+                        android:contentDescription="Beranda"/>
+
+                    <TextView
+                        android:id="@+id/navLabelDashboard"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Beranda"
+                        android:textColor="@color/primary_blue"
+                        android:textSize="11sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
+
+                <!-- TAB 2: PRODUK -->
+                <LinearLayout
+                    android:id="@+id/navTabProduk"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/navIconProduk"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/outline_package_2_24"
+                        app:tint="@color/text_secondary"
+                        android:contentDescription="Produk"/>
+
+                    <TextView
+                        android:id="@+id/navLabelProduk"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Produk"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp"/>
+
+                </LinearLayout>
+
+                <!-- TAB 3: CENTER SPACE (UNTUK KASIR FAB) -->
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"/>
+
+                <!-- TAB 4: RIWAYAT -->
+                <LinearLayout
+                    android:id="@+id/navTabRiwayat"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/navIconRiwayat"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/outline_history_24"
+                        app:tint="@color/text_secondary"
+                        android:contentDescription="Riwayat"/>
+
+                    <TextView
+                        android:id="@+id/navLabelRiwayat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Riwayat"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp"/>
+
+                </LinearLayout>
+
+                <!-- TAB 5: PROFIL -->
+                <LinearLayout
+                    android:id="@+id/navTabProfile"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/navIconProfile"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/outline_person_24"
+                        app:tint="@color/text_secondary"
+                        android:contentDescription="Profil"/>
+
+                    <TextView
+                        android:id="@+id/navLabelProfile"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Profil"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- INDIKATOR GARIS BIRU AKTIF (DI BAWAH LABEL) -->
+            <View
+                android:id="@+id/activeIndicatorLine"
+                android:layout_width="32dp"
+                android:layout_height="3dp"
+                android:layout_gravity="bottom"
+                android:layout_marginBottom="1dp"
+                android:background="@drawable/bg_pill_blue"
+                android:backgroundTint="@color/primary_blue"
+                android:visibility="visible"/>
+
+            <!-- INVISIBLE BOTTOM NAVIGATION VIEW (UNTUK BACKWARDS COMPATIBILITY) -->
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottomNavigationView"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="invisible"
+                app:menu="@menu/bottom_menu"/>
+
+        </FrameLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- TOMBOL KASIR LINGKARAN BIRU DI TENGAH (FLOATING DI ATAS BAR) -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@drawable/outline_receipt_long_24"
-        app:backgroundTint="@color/Azure"
-        app:layout_anchor="@id/bottomAppBar"
-        app:maxImageSize="40dp"
-        app:tint="@color/white"/>
+        android:src="@drawable/ic_shopping_cart_24"
+        app:fabCustomSize="56dp"
+        app:backgroundTint="@color/primary_blue"
+        app:layout_anchor="@id/cardBottomNav"
+        app:layout_anchorGravity="top|center_horizontal"
+        android:translationY="20dp"
+        app:maxImageSize="26dp"
+        app:tint="#FFFFFF"
+        app:elevation="12dp"
+        android:contentDescription="Kasir POS"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

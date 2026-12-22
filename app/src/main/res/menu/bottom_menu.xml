@@ -3,20 +3,18 @@
 
     <item
         android:id="@+id/dashboard"
-        android:title="Dashboard"
+        android:title="Beranda"
         android:icon="@drawable/baseline_home_24"/>
 
     <item
         android:id="@+id/produk"
         android:title="Produk"
-        android:icon="@drawable/outline_deployed_code_24"/>
-
+        android:icon="@drawable/outline_package_2_24"/>
 
     <item
         android:id="@+id/fab"
         android:title=""
         android:enabled="false"/>
-
 
     <item
         android:id="@+id/riwayat"
@@ -25,7 +23,7 @@
 
     <item
         android:id="@+id/profile"
-        android:title="Profile"
+        android:title="Profil"
         android:icon="@drawable/outline_person_24"/>
 
 </menu>
