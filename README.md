@@ -1,4 +1,4 @@
-# [Nama Proyek Aplikasi]
+# Mobile App POS(Point Of Sale)
 
 ## Identitas Pembuat
 
