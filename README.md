@@ -72,23 +72,19 @@ Aplikasi ini menggunakan pendekatan Local-First Architecture:
 
 ## Struktur Repository
 
-- App/src/main/java/com/example/storeapp/: Kode sumber utama Kotlin
-  - database/: Entity, DAO, dan Migration Room Database (AppDatabase.kt, ProdukEntity.kt, TransaksiEntity.kt, DetailTransaksiEntity.kt, KategoriEntity.kt)
-  - MainActivity.kt: Activity Utama, Navigation Bar, Insets, & BackStack
-  - DashboardFragment.kt: Fragment Beranda & Ringkasan Metrik
-  - ProdukFragment.kt: Fragment Katalog Produk (CRUD)
-  - KasirFragment.kt: Fragment Kasir POS, Keranjang, & Pembayaran
-  - RiwayatFragment.kt: Fragment Riwayat Transaksi & Struk Digital
-  - ProfileFragment.kt: Fragment Pengaturan Toko & Mode Tema
-  - KategoriManagementFragment.kt: Manajemen Kategori Toko
-  - DetailKategoriFragment.kt: Halaman Detail Produk per Kategori
-  - Adapters/: RecyclerView Adapters untuk Produk, Kasir, Riwayat, Kategori
-- App/src/main/res/:
-  - drawable/: Shape Background, Pill, & Vector Icons
-  - layout/: Layout XML Halaman, Item, & Modal Popup Struk Digital
-  - mipmap-*/: Icon Launcher Aplikasi (Logo Kejar Cuan)
-  - alues/: Colors, Themes, & Strings (Light Mode)
-  - alues-night/: Colors & Themes (Dark Navy Mode)
+- [database](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/tree/main/app/src/main/java/com/example/storeapp/database): Entity, DAO, dan Migration Room Database (AppDatabase.kt, ProdukEntity.kt, TransaksiEntity.kt, DetailTransaksiEntity.kt, KategoriEntity.kt)
+- [MainActivity.kt](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/blob/main/app/src/main/java/com/example/storeapp/MainActivity.kt): Activity Utama, Navigation Bar, Insets, & BackStack
+- [DashboardFragment.kt](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/blob/main/app/src/main/java/com/example/storeapp/DashboardFragment.kt): Fragment Beranda & Ringkasan Metrik
+- [ProdukFragment.kt](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/blob/main/app/src/main/java/com/example/storeapp/ProdukFragment.kt): Fragment Katalog Produk (CRUD)
+- [KasirFragment.kt](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/blob/main/app/src/main/java/com/example/storeapp/KasirFragment.kt): Fragment Kasir POS, Keranjang, & Pembayaran
+- [RiwayatFragment.kt](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/blob/main/app/src/main/java/com/example/storeapp/RiwayatFragment.kt): Fragment Riwayat Transaksi & Struk Digital
+- [ProfileFragment.kt](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/blob/main/app/src/main/java/com/example/storeapp/ProdukFragment.kt): Fragment Pengaturan Toko & Mode Tema
+- [KategoriManagementFragment.kt](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/blob/main/app/src/main/java/com/example/storeapp/KategoriManagementFragment.kt): Manajemen Kategori Toko
+- [DetailKategoriFragment.kt](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/blob/main/app/src/main/java/com/example/storeapp/DetailKategoriFragment.kt): Halaman Detail Produk per Kategori
+- [drawable](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/tree/main/app/src/main/res/drawable): Shape Background, Pill, & Vector Icons
+- [layout](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/tree/main/app/src/main/res/layout): Layout XML Halaman, Item, & Modal Popup Struk Digital
+- [values](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/tree/main/app/src/main/res/values): Colors, Themes, & Strings (Light Mode)
+- [values-night](https://github.com/RivanWhyu/Mobile-App-Point-Of-Sale/tree/main/app/src/main/res/values-night): Colors & Themes (Dark Navy Mode)
 
 ## Persyaratan Menjalankan Aplikasi
 
